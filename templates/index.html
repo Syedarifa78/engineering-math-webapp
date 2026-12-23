@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FourierLab | Half-Range Fourier Series Analysis Platform</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for Beautiful LaTeX Typography -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Plotly.js for Interactive Charts -->
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- ======================================================================
+       1. Navigation Sidebar
+       ====================================================================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-badge">FL</div>
+      <div class="logo-text">
+        <h1>FourierLab</h1>
+        <span>Engineering Math</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-section="dashboard">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" data-section="analyzer">
+        <i data-lucide="function-square"></i>
+        <span>Function Analyzer</span>
+      </a>
+      <a class="nav-item" data-section="calculator">
+        <i data-lucide="calculator"></i>
+        <span>Fourier Calculator</span>
+      </a>
+      <a class="nav-item" data-section="harmonics">
+        <i data-lucide="activity"></i>
+        <span>Harmonic Animation</span>
+      </a>
+      <a class="nav-item" data-section="extension">
+        <i data-lucide="split"></i>
+        <span>Odd & Even Extension</span>
+      </a>
+      <a class="nav-item" data-section="gibbs">
+        <i data-lucide="trending-up"></i>
+        <span>Gibbs Phenomenon</span>
+      </a>
+      <a class="nav-item" data-section="errors">
+        <i data-lucide="bar-chart-2"></i>
+        <span>Error Analysis</span>
+      </a>
+      <a class="nav-item" data-section="signals">
+        <i data-lucide="radio"></i>
+        <span>Signal Experiment</span>
+      </a>
+      <a class="nav-item" data-section="about">
+        <i data-lucide="book-open"></i>
+        <span>About Project</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div>FourierLab v2.0 • Engineering Mathematics</div>
+      <span class="badge-ver">Half-Range Analysis</span>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       Main Content Area
+       ====================================================================== -->
+  <main class="main-content">
+    
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Navigation">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="page-breadcrumb">
+          FourierLab / <span class="current" id="topbar-breadcrumb-section">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="project-pill">
+          <span class="status-dot"></span>
+          <span>Half-Range Sine & Cosine Engine</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Body with 9 View Sections -->
+    <div class="content-body">
+
+      <!-- ==================================================================
+           SECTION 1: DASHBOARD
+           ================================================================== -->
+      <section class="view-section active-view" id="view-dashboard">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="compass"></i>
+            Project Overview & Academic Dashboard
+          </h2>
+          <p class="section-subtitle">
+            Approximation of Periodic Functions Using Half-Range Sine and Cosine Series
+          </p>
+        </div>
+
+        <!-- Hero Card -->
+        <div class="card" style="background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border-left: 5px solid var(--blue-500);">
+          <div class="card-body">
+            <span class="badge badge-blue" style="margin-bottom: 12px;">Engineering Mathematics Project</span>
+            <h3 style="font-size: 22px; color: var(--navy-900); font-weight: 700; margin-bottom: 8px;">
+              FourierLab: Real-Time Interactive Mathematical Computation Platform
+            </h3>
+            <p style="color: var(--slate-600); font-size: 14.5px; max-width: 900px; margin-bottom: 20px;">
+              Welcome to <b>FourierLab</b>, an interactive mathematical exploration and experimentation platform designed for engineering mathematics students and researchers. Calculate half-range Fourier sine and cosine series, visualize dynamic harmonic reconstruction, observe odd and even extensions, analyze the Gibbs phenomenon overshoot at discontinuities, and perform rigorous error quantification.
+            </p>
+            <div class="btn-group">
+              <button class="btn btn-primary btn-jump-section" data-target="analyzer">
+                <i data-lucide="play"></i> Start Experiment
+              </button>
+              <button class="btn btn-secondary btn-jump-section" data-target="harmonics">
+                <i data-lucide="activity"></i> Harmonic Animation
+              </button>
+              <button class="btn btn-secondary btn-jump-section" data-target="about">
+                <i data-lucide="info"></i> Viva Guide & Theory
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Objectives -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i data-lucide="target"></i> Project Objectives & Scope</div>
+          </div>
+          <div class="card-body">
+            <div class="grid-3">
+              <div class="metric-stat-box">
+                <div class="stat-label">1. Rigorous Mathematical Calculations</div>
+                <p style="font-size: 13px; color: var(--slate-600); margin-top: 6px;">
+                  Implement shifted coordinate transform $t = x - a$ on arbitrary $[a, b]$, dynamic integration with exact SymPy symbolic evaluation and SciPy quadrature fallback.
+                </p>
+              </div>
+              <div class="metric-stat-box">
+                <div class="stat-label">2. Interactive Pedagogical Visualizations</div>
+                <p style="font-size: 13px; color: var(--slate-600); margin-top: 6px;">
+                  Demonstrate harmonic accumulation, visualize odd reflection $g(-t) = -g(t)$ vs even reflection $g(-t) = g(t)$, and Gibbs oscillations at jumps.
+                </p>
+              </div>
+              <div class="metric-stat-box">
+                <div class="stat-label">3. Quantitative Error & Signal Analysis</div>
+                <p style="font-size: 13px; color: var(--slate-600); margin-top: 6px;">
+                  Compute Mean Absolute Error (MAE), Root Mean Square Error (RMSE), convergence curves vs $N$, and process real-world CSV periodic signals.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three Major Mathematical Modules -->
+        <h3 style="font-size: 18px; font-weight: 700; color: var(--navy-900); margin-bottom: 16px;">
+          Core Mathematical Modules
+        </h3>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="function-square"></i> Module 1: Function Analyzer</div>
+            </div>
+            <div class="card-body">
+              <p style="font-size: 13.5px; color: var(--slate-600); margin-bottom: 16px;">
+                Safely parse arbitrary continuous and piecewise functions using SymPy with strict syntax validation. Determine domain bounds, shifted coordinate length $L = b - a$, and periodic extension period $2L$.
+              </p>
+              <button class="btn btn-secondary btn-jump-section" data-target="analyzer" style="width: 100%;">
+                Open Analyzer
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="calculator"></i> Module 2: Fourier Engine</div>
+            </div>
+            <div class="card-body">
+              <p style="font-size: 13.5px; color: var(--slate-600); margin-bottom: 16px;">
+                Calculate half-range Sine coefficients $b_n$ and Cosine coefficients $a_0, a_n$. Features our 9-step automated mathematical tutor detailing integration limits, substitutions, and Dirichlet theorems.
+              </p>
+              <button class="btn btn-secondary btn-jump-section" data-target="calculator" style="width: 100%;">
+                Calculate Series
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="bar-chart-2"></i> Module 3: Error & Signals</div>
+            </div>
+            <div class="card-body">
+              <p style="font-size: 13.5px; color: var(--slate-600); margin-bottom: 16px;">
+                Quantify approximation discrepancies via pointwise error distributions, compare Sine vs Cosine convergence profiles, and import sampled real-world CSV periodic waveforms.
+              </p>
+              <button class="btn btn-secondary btn-jump-section" data-target="errors" style="width: 100%;">
+                Analyze Errors
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mathematical Foundations Preview -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i data-lucide="book-open"></i> Mathematical Foundations: Half-Range Expansions</div>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 14px; color: var(--slate-700); margin-bottom: 14px;">
+              Given a function $f(x)$ defined over an arbitrary interval $[a, b]$, let $L = b - a$. By defining the shifted coordinate $t = x - a \in [0, L]$, the function is expressed as $g(t) = f(a + t)$. The function can then be expanded into two distinct orthogonal half-range Fourier series:
+            </p>
+            <div class="grid-2">
+              <div class="math-banner">
+                <b>A. Half-Range Sine Series:</b>
+                $$b_n = \frac{2}{L} \int_0^L g(t) \sin\left(\frac{n\pi t}{L}\right) dt$$
+                $$S_N(x) = \sum_{n=1}^N b_n \sin\left(\frac{n\pi(x-a)}{L}\right)$$
+              </div>
+              <div class="math-banner">
+                <b>B. Half-Range Cosine Series:</b>
+                $$a_0 = \frac{2}{L} \int_0^L g(t) dt, \quad a_n = \frac{2}{L} \int_0^L g(t) \cos\left(\frac{n\pi t}{L}\right) dt$$
+                $$C_N(x) = \frac{a_0}{2} + \sum_{n=1}^N a_n \cos\left(\frac{n\pi(x-a)}{L}\right)$$
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 2: FUNCTION ANALYZER
+           ================================================================== -->
+      <section class="view-section" id="view-analyzer">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="function-square"></i>
+            Module 1: Function Input & Domain Analysis
+          </h2>
+          <p class="section-subtitle">
+            Configure mathematical functions, interval bounds, and examine domain properties
+          </p>
+        </div>
+
+        <div class="grid-1-2">
+          <!-- Control Panel -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="sliders"></i> Function Configuration</div>
+            </div>
+            <div class="card-body">
+              
+              <div class="form-group">
+                <label class="form-label" for="preset-function-select">Predefined Presets</label>
+                <select class="form-select" id="preset-function-select">
+                  <option value="">Loading presets...</option>
+                </select>
+                <div class="input-hint">Select a classic engineering function or type below.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-expr">Function Expression f(x)</label>
+                <input type="text" class="form-control code-font" id="input-expr" value="x" placeholder="e.g. x, x^2, sin(x), x*(pi-x)">
+                <div class="input-hint">Variables: <code>x</code>, constants: <code>pi</code>, <code>E</code>. Safe SymPy parsing.</div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="input-limit-a">Lower Limit a</label>
+                  <input type="text" class="form-control" id="input-limit-a" value="0.0">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="input-limit-b">Upper Limit b</label>
+                  <input type="text" class="form-control" id="input-limit-b" value="pi">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-terms">Harmonic Terms (N)</label>
+                <input type="number" class="form-control" id="input-terms" value="10" min="1" max="50">
+                <div class="input-hint">Select between 1 and 50 terms.</div>
+              </div>
+
+              <button class="btn btn-primary" id="btn-analyze-func" style="width: 100%; margin-top: 10px;">
+                <i data-lucide="check-circle-2"></i> Analyze & Plot Function
+              </button>
+
+              <div style="margin-top: 16px;" id="func-validation-badge">
+                <span class="badge badge-emerald">Ready</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Function Analysis Output & Graph -->
+          <div>
+            <div class="grid-3" style="margin-bottom: 24px;">
+              <div class="metric-stat-box">
+                <div class="stat-label">Function Formula</div>
+                <div class="stat-val" id="func-math-display" style="font-size: 18px; margin-top: 6px;">$$f(x) = x$$</div>
+              </div>
+              <div class="metric-stat-box">
+                <div class="stat-label">Domain Interval & Length</div>
+                <div class="stat-val" id="func-domain-display" style="font-size: 16px; margin-top: 6px;">[0, 3.142] (L = 3.142)</div>
+              </div>
+              <div class="metric-stat-box">
+                <div class="stat-label">Extension Period (2L)</div>
+                <div class="stat-val" id="func-period-display" style="font-size: 16px; margin-top: 6px;">T = 6.283</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="line-chart"></i> Original Function Graph on [a, b]</div>
+              </div>
+              <div class="card-body">
+                <div class="graph-container" id="func-graph-container"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 3: FOURIER CALCULATOR
+           ================================================================== -->
+      <section class="view-section" id="view-calculator">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="calculator"></i>
+            Module 2: Fourier Series Calculation Engine
+          </h2>
+          <p class="section-subtitle">
+            Dynamic symbolic & numerical calculation of Half-Range Sine and Cosine expansions
+          </p>
+        </div>
+
+        <!-- Calculator Actions Bar -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-body" style="padding: 18px 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+              <div>
+                <span style="font-size: 14px; color: var(--slate-600);">Active Function:</span>
+                <span style="font-weight: 700; color: var(--navy-900); margin-left: 6px;" id="calc-active-func-text">f(x) on [a, b]</span>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-primary" id="btn-calc-sine">
+                  <i data-lucide="wave"></i> Calculate Sine Series
+                </button>
+                <button class="btn btn-secondary" id="btn-calc-cosine">
+                  <i data-lucide="waves"></i> Calculate Cosine Series
+                </button>
+                <button class="btn btn-outline-primary" id="btn-calc-both">
+                  <i data-lucide="layers"></i> Calculate Both
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mathematical Series Result Banner -->
+        <div id="calc-series-math-card"></div>
+
+        <!-- Graph Reconstruction -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i data-lucide="line-chart"></i> Fourier Series Reconstruction Comparison</div>
+          </div>
+          <div class="card-body">
+            <div class="graph-container" id="calc-graph-container"></div>
+          </div>
+        </div>
+
+        <!-- Coefficients Table & Step-by-Step Tutor Grid -->
+        <div class="grid-2">
+          <!-- Coefficients Table -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="table"></i> Computed Fourier Coefficients</div>
+            </div>
+            <div class="card-body" style="padding: 16px;">
+              <div class="data-table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Coeff</th>
+                      <th>Value</th>
+                      <th>Symbolic Formula</th>
+                      <th>Integration Method</th>
+                    </tr>
+                  </thead>
+                  <tbody id="calc-coeffs-table-body">
+                    <tr><td colspan="4" style="text-align: center; color: var(--slate-400);">Click a Calculate button above to generate coefficients.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Mathematical Tutor -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="graduation-cap"></i> Step-by-Step Mathematical Tutor</div>
+            </div>
+            <div class="card-body" style="max-height: 440px; overflow-y: auto;">
+              <div id="calc-tutor-container">
+                <p style="color: var(--slate-500); font-size: 13.5px;">
+                  Press <b>Calculate Sine Series</b> or <b>Calculate Cosine Series</b> to view the detailed 9-step analytical mathematical derivation with definite integral substitutions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 4: HARMONIC ANIMATION
+           ================================================================== -->
+      <section class="view-section" id="view-harmonics">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="activity"></i>
+            Innovative Feature 1: Live Harmonic Reconstruction Animation
+          </h2>
+          <p class="section-subtitle">
+            Visualize how individual Fourier harmonics combine sequentially to reconstruct the target waveform
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-body" style="padding: 18px 24px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+              <!-- Playback Controls -->
+              <div class="btn-group">
+                <button class="btn btn-primary" id="btn-anim-play">
+                  <i data-lucide="play"></i> Play
+                </button>
+                <button class="btn btn-secondary" id="btn-anim-restart">
+                  <i data-lucide="rotate-ccw"></i> Restart
+                </button>
+                <button class="btn btn-secondary" id="btn-anim-prev">
+                  <i data-lucide="skip-back"></i> Step Prev
+                </button>
+                <button class="btn btn-secondary" id="btn-anim-next">
+                  <i data-lucide="skip-forward"></i> Step Next
+                </button>
+              </div>
+
+              <!-- Options -->
+              <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                <div>
+                  <label class="form-label" style="margin-bottom: 2px;">Expansion</label>
+                  <select class="form-select" id="anim-series-select" style="width: 140px; padding: 6px 10px;">
+                    <option value="sine">Sine Series</option>
+                    <option value="cosine">Cosine Series</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" style="margin-bottom: 2px;">Speed</label>
+                  <select class="form-select" id="anim-speed-select" style="width: 120px; padding: 6px 10px;">
+                    <option value="slow">Slow</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="fast">Fast</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div style="margin-top: 18px;">
+              <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
+                <span id="anim-current-term-label" style="font-weight: 600; color: var(--navy-900);">Step 1: First Harmonic</span>
+                <span id="anim-current-coeff-label" style="color: var(--blue-600);">Coefficient: b₁ = ...</span>
+              </div>
+              <div style="height: 8px; background-color: var(--slate-100); border-radius: var(--radius-full); overflow: hidden;">
+                <div id="anim-progress-bar" style="width: 10%; height: 100%; background: linear-gradient(90deg, var(--blue-500), var(--cyan-500)); transition: width 0.2s;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i data-lucide="sparkles"></i> Live Harmonic Synthesis Canvas</div>
+          </div>
+          <div class="card-body">
+            <div class="graph-container" id="anim-graph-container" style="min-height: 480px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 5: ODD & EVEN EXTENSIONS
+           ================================================================== -->
+      <section class="view-section" id="view-extension">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="split"></i>
+            Innovative Feature 2: Odd and Even Extension Visualizer
+          </h2>
+          <p class="section-subtitle">
+            Understand why Half-Range Sine produces Odd periodic extensions and Cosine produces Even periodic extensions
+          </p>
+        </div>
+
+        <!-- Controls -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-body" style="padding: 16px 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+              <span style="font-size: 14px; font-weight: 600; color: var(--navy-900);">Extension Display Mode:</span>
+              <div class="btn-group">
+                <button class="btn btn-secondary" id="btn-ext-odd"><i data-lucide="wave"></i> Odd Extension [g(-t) = -g(t)]</button>
+                <button class="btn btn-secondary" id="btn-ext-even"><i data-lucide="waves"></i> Even Extension [g(-t) = g(t)]</button>
+                <button class="btn btn-primary" id="btn-ext-both"><i data-lucide="layers"></i> Compare Both</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i data-lucide="line-chart"></i> Multi-Period Extension Graph (Period T = 2L)</div>
+          </div>
+          <div class="card-body">
+            <div class="graph-container" id="extension-graph-container" style="min-height: 450px;"></div>
+          </div>
+        </div>
+
+        <!-- Pedagogical Explanation Cards -->
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" style="color: var(--blue-600);"><i data-lucide="wave"></i> Odd Periodic Extension</div>
+            </div>
+            <div class="card-body">
+              <p style="font-size: 13.5px; color: var(--slate-600);" id="ext-odd-info">
+                The odd extension sets $g(-t) = -g(t)$ on $[-L, 0]$. Since $\sin(n\pi t/L)$ is an odd function and $\cos(n\pi t/L)$ is even, the product $g(t)\cos(n\pi t/L)$ is odd and integrates to zero, eliminating all cosine coefficients. The resulting series is inherently zero at $t = 0, \pm L$.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" style="color: var(--emerald-600);"><i data-lucide="waves"></i> Even Periodic Extension</div>
+            </div>
+            <div class="card-body">
+              <p style="font-size: 13.5px; color: var(--slate-600);" id="ext-even-info">
+                The even extension sets $g(-t) = g(t)$ on $[-L, 0]$. Since $\cos(n\pi t/L)$ is an even function, $g(t)\sin(n\pi t/L)$ is odd and integrates to zero, eliminating all sine coefficients. The resulting cosine series smoothly reflects across boundaries without forcing zero values.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="repeat"></i> Periodic Repetition</div>
+            </div>
+            <div class="card-body">
+              <p style="font-size: 13.5px; color: var(--slate-600);" id="ext-period-info">
+                Both extensions create periodic functions with fundamental period $2L$. Inside the original physical interval $[a, b]$, both sine and cosine expansions converge to the exact same function $f(x)$!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 6: GIBBS PHENOMENON
+           ================================================================== -->
+      <section class="view-section" id="view-gibbs">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="trending-up"></i>
+            Innovative Feature 3: Gibbs Phenomenon Demonstration
+          </h2>
+          <p class="section-subtitle">
+            Investigate high-frequency oscillations and non-vanishing overshoot near jump discontinuities
+          </p>
+        </div>
+
+        <!-- Gibbs Alert Banner -->
+        <div class="gibbs-alert-box">
+          <i data-lucide="alert-triangle"></i>
+          <div>
+            <h4 style="font-size: 15px; font-weight: 700; color: var(--navy-900); margin-bottom: 4px;">
+              The Wilbraham-Gibbs Phenomenon Principle
+            </h4>
+            <p style="font-size: 13.5px; color: var(--slate-700);">
+              At any jump discontinuity, as the number of Fourier harmonics $N \to \infty$, the partial sums $S_N(x)$ overshoot the jump by approximately <b>8.95%</b> of the total jump height:
+              $$\lim_{N \to \infty} \text{Overshoot} = \frac{1}{\pi} \int_0^\pi \frac{\sin(u)}{u} du - \frac{1}{2} = \frac{\text{Si}(\pi)}{\pi} - \frac{1}{2} \approx 0.089490$$
+              Increasing $N$ compresses the oscillation width towards the discontinuity, but the peak amplitude remains constant!
+            </p>
+          </div>
+        </div>
+
+        <!-- Term Selector Buttons -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-body" style="padding: 16px 24px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+              <span style="font-weight: 600; font-size: 14px;">Select Number of Fourier Harmonics (N):</span>
+              <div class="btn-group">
+                <button class="btn btn-secondary btn-gibbs-term" data-terms="1">N = 1</button>
+                <button class="btn btn-secondary btn-gibbs-term" data-terms="3">N = 3</button>
+                <button class="btn btn-secondary btn-gibbs-term" data-terms="5">N = 5</button>
+                <button class="btn btn-primary btn-gibbs-term" data-terms="10">N = 10</button>
+                <button class="btn btn-secondary btn-gibbs-term" data-terms="20">N = 20</button>
+                <button class="btn btn-secondary btn-gibbs-term" data-terms="30">N = 30</button>
+                <button class="btn btn-secondary btn-gibbs-term" data-terms="50">N = 50</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i data-lucide="line-chart"></i> Square Wave Jump Discontinuity & Gibbs Peak Visualization</div>
+          </div>
+          <div class="card-body">
+            <div class="graph-container" id="gibbs-graph-container" style="min-height: 460px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 7: ERROR ANALYSIS
+           ================================================================== -->
+      <section class="view-section" id="view-errors">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="bar-chart-2"></i>
+            Innovative Feature 4: Advanced Error Analysis Engine
+          </h2>
+          <p class="section-subtitle">
+            Quantify Mean Absolute Error (MAE), Root Mean Square Error (RMSE), and harmonic convergence rates
+          </p>
+        </div>
+
+        <!-- Error Metrics Cards -->
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <!-- Sine Errors -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" style="color: var(--blue-600);"><i data-lucide="activity"></i> Half-Range Sine Series Errors</div>
+            </div>
+            <div class="card-body">
+              <div class="grid-2">
+                <div class="metric-stat-box">
+                  <div class="stat-label">Sine MAE</div>
+                  <div class="stat-val" id="err-sine-mae" style="color: var(--blue-600); font-size: 20px;">0.000000</div>
+                  <div style="font-size: 11px; color: var(--slate-500); margin-top: 4px;">Mean Absolute Error</div>
+                </div>
+                <div class="metric-stat-box">
+                  <div class="stat-label">Sine RMSE</div>
+                  <div class="stat-val" id="err-sine-rmse" style="color: var(--blue-600); font-size: 20px;">0.000000</div>
+                  <div style="font-size: 11px; color: var(--slate-500); margin-top: 4px;">Root Mean Square Error</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cosine Errors -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" style="color: var(--emerald-600);"><i data-lucide="activity"></i> Half-Range Cosine Series Errors</div>
+            </div>
+            <div class="card-body">
+              <div class="grid-2">
+                <div class="metric-stat-box">
+                  <div class="stat-label">Cosine MAE</div>
+                  <div class="stat-val" id="err-cos-mae" style="color: var(--emerald-600); font-size: 20px;">0.000000</div>
+                  <div style="font-size: 11px; color: var(--slate-500); margin-top: 4px;">Mean Absolute Error</div>
+                </div>
+                <div class="metric-stat-box">
+                  <div class="stat-label">Cosine RMSE</div>
+                  <div class="stat-val" id="err-cos-rmse" style="color: var(--emerald-600); font-size: 20px;">0.000000</div>
+                  <div style="font-size: 11px; color: var(--slate-500); margin-top: 4px;">Root Mean Square Error</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytical Accuracy Verdict Banner -->
+        <div class="card" id="err-verdict-banner" style="background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); border-left: 5px solid var(--emerald-600); padding: 18px 24px;">
+          <div class="card-title"><i data-lucide="award"></i> Analytical Accuracy Verdict</div>
+          <p style="margin-top: 6px; font-size: 14px; color: var(--slate-700);">Evaluating error metrics...</p>
+        </div>
+
+        <!-- Error Graphs Grid -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="line-chart"></i> Pointwise Absolute Error |f(x) - Approx(x)|</div>
+            </div>
+            <div class="card-body">
+              <div class="graph-container" id="err-pointwise-graph-container"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="trending-down"></i> Convergence Curve (RMSE vs Terms N)</div>
+            </div>
+            <div class="card-body">
+              <div class="graph-container" id="err-progression-graph-container"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 8: SIGNAL EXPERIMENT
+           ================================================================== -->
+      <section class="view-section" id="view-signals">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="radio"></i>
+            Innovative Feature 5: Real-World Signal Experiment
+          </h2>
+          <p class="section-subtitle">
+            Generate synthetic waveforms or upload real-world sampled CSV signals for numerical Fourier approximation
+          </p>
+        </div>
+
+        <div class="grid-1-2">
+          <!-- Controls Panel -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="sliders"></i> Signal Generator & CSV Upload</div>
+            </div>
+            <div class="card-body">
+
+              <div class="form-group">
+                <label class="form-label" for="signal-wave-select">Synthetic Waveform</label>
+                <select class="form-select" id="signal-wave-select">
+                  <option value="sine">Sine Wave</option>
+                  <option value="square">Square Wave</option>
+                  <option value="triangle" selected>Triangular Wave</option>
+                  <option value="sawtooth">Sawtooth Wave</option>
+                  <option value="ecg">Cardiac ECG Pulse</option>
+                </select>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="signal-freq-input">Frequency (Hz)</label>
+                  <input type="number" class="form-control" id="signal-freq-input" value="1.0" step="0.5" min="0.1">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="signal-amp-input">Amplitude</label>
+                  <input type="number" class="form-control" id="signal-amp-input" value="1.0" step="0.1">
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="signal-noise-input">Noise Level (σ)</label>
+                  <input type="number" class="form-control" id="signal-noise-input" value="0.0" step="0.05" min="0.0" max="0.5">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="signal-terms-input">Harmonic Terms</label>
+                  <input type="number" class="form-control" id="signal-terms-input" value="15" min="1" max="40">
+                </div>
+              </div>
+
+              <button class="btn btn-primary" id="btn-gen-signal" style="width: 100%; margin-bottom: 20px;">
+                <i data-lucide="refresh-cw"></i> Synthesize & Approximate
+              </button>
+
+              <hr style="border: 0; border-top: 1px solid var(--border-color); margin-bottom: 18px;">
+
+              <!-- CSV Upload Area -->
+              <label class="form-label">Upload Sampled CSV Signal (1 Period)</label>
+              <div id="csv-drop-zone" style="border: 2px dashed var(--border-color); border-radius: var(--radius-md); padding: 22px 16px; text-align: center; cursor: pointer; background-color: var(--slate-50); transition: border-color 0.2s;">
+                <i data-lucide="upload-cloud" style="width: 32px; height: 32px; color: var(--blue-500); margin-bottom: 8px;"></i>
+                <div style="font-size: 13.5px; font-weight: 600; color: var(--slate-700);">Click or Drag & Drop CSV</div>
+                <div style="font-size: 11.5px; color: var(--slate-500); margin-top: 4px;">Columns: <code>time, amplitude</code></div>
+                <input type="file" id="csv-file-input" accept=".csv" style="display: none;">
+              </div>
+              <div id="csv-upload-status" style="margin-top: 10px;"></div>
+
+              <!-- Sample CSV Downloads -->
+              <div style="margin-top: 18px;">
+                <label class="form-label" style="font-size: 12px;">Download Sample CSV Signals:</label>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <a href="/api/sample-csv/sample_cardiac_ecg.csv" class="btn btn-secondary" style="font-size: 11px; padding: 4px 10px;" download>
+                    <i data-lucide="download"></i> ECG Pulse
+                  </a>
+                  <a href="/api/sample-csv/sample_audio_voice.csv" class="btn btn-secondary" style="font-size: 11px; padding: 4px 10px;" download>
+                    <i data-lucide="download"></i> Audio Voice
+                  </a>
+                  <a href="/api/sample-csv/sample_square_wave.csv" class="btn btn-secondary" style="font-size: 11px; padding: 4px 10px;" download>
+                    <i data-lucide="download"></i> Square Wave
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Signal Visualization & Metrics -->
+          <div>
+            <div class="grid-2" style="margin-bottom: 20px;">
+              <div class="metric-stat-box">
+                <div class="stat-label">Sine Approximation RMSE</div>
+                <div class="stat-val" id="signal-sine-rmse" style="color: var(--blue-600); font-size: 20px;">-</div>
+                <div style="font-size: 12px; color: var(--slate-500); margin-top: 4px;">MAE: <span id="signal-sine-mae">-</span></div>
+              </div>
+              <div class="metric-stat-box">
+                <div class="stat-label">Cosine Approximation RMSE</div>
+                <div class="stat-val" id="signal-cos-rmse" style="color: var(--emerald-600); font-size: 20px;">-</div>
+                <div style="font-size: 12px; color: var(--slate-500); margin-top: 4px;">MAE: <span id="signal-cos-mae">-</span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="line-chart"></i> Sampled Signal & Reconstructed Fourier Waveform</div>
+                <div>
+                  <select class="form-select" id="signal-recon-type" style="padding: 4px 10px; font-size: 12px; width: 140px;">
+                    <option value="both" selected>Both Approximations</option>
+                    <option value="sine">Sine Only</option>
+                    <option value="cosine">Cosine Only</option>
+                  </select>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="graph-container" id="signal-graph-container" style="min-height: 420px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 9: ABOUT PROJECT
+           ================================================================== -->
+      <section class="view-section" id="view-about">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="book-open"></i>
+            About Project & Viva Examination Guide
+          </h2>
+          <p class="section-subtitle">
+            Comprehensive theoretical documentation, analytical derivations, Dirichlet conditions, and technical architecture
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i data-lucide="info"></i> Project Information</div>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 14.5px; color: var(--slate-700); line-height: 1.6;">
+              <b>Project Title:</b> Approximation of Periodic Functions Using Half-Range Sine and Cosine Series<br>
+              <b>Application Name:</b> FourierLab<br>
+              <b>Discipline:</b> Engineering Mathematics / Electrical & Computer Engineering<br>
+              <b>Core Technologies:</b> Python (Flask), NumPy, SymPy, SciPy, Plotly.js, KaTeX, HTML5, CSS3, JavaScript.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dirichlet Conditions -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i data-lucide="check-square"></i> Dirichlet Conditions for Fourier Convergence</div>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 14px; color: var(--slate-700); margin-bottom: 12px;">
+              A function $f(x)$ defined on $[a, b]$ can be expanded in a convergent Fourier series if it satisfies the <b>Dirichlet Conditions</b>:
+            </p>
+            <ol style="margin-left: 20px; font-size: 14px; color: var(--slate-700); line-height: 1.7;">
+              <li><b>Single-Valued and Bounded:</b> $f(x)$ must be single-valued and bounded everywhere in the interval $[a, b]$.</li>
+              <li><b>Finite Number of Discontinuities:</b> $f(x)$ has at most a finite number of jump discontinuities in any finite interval.</li>
+              <li><b>Finite Number of Extrema:</b> $f(x)$ has at most a finite number of local maxima and local minima in the interval.</li>
+              <li><b>Absolute Integrability:</b> $\int_a^b |f(x)| dx < \infty$.</li>
+            </ol>
+            <div class="math-banner" style="margin-top: 14px;">
+              <b>Convergence at Discontinuities:</b> At any jump discontinuity $x_0$, the Fourier series converges to the arithmetic mean of the left and right limits:
+              $$S(x_0) = \frac{f(x_0^+) + f(x_0^-)}{2}$$
+            </div>
+          </div>
+        </div>
+
+        <!-- Coordinate Shift Derivation -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i data-lucide="shuffle"></i> Shifted Coordinate Transformation Derivation</div>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 14px; color: var(--slate-700); line-height: 1.6;">
+              Standard textbook half-range formulas assume the domain $[0, L]$. In general engineering applications, functions are defined on an arbitrary interval $[a, b]$.<br><br>
+              Let the physical interval length be $L = b - a$. We define the affine coordinate shift:
+              $$t = x - a \iff x = a + t$$
+              When $x = a \implies t = 0$, and when $x = b \implies t = L$.<br>
+              The shifted function $g(t) = f(a + t)$ is strictly defined on $t \in [0, L]$.<br>
+              The Fourier Sine coefficients become:
+              $$b_n = \frac{2}{L} \int_0^L g(t) \sin\left(\frac{n\pi t}{L}\right) dt$$
+              And the spatial reconstruction on $[a, b]$ is:
+              $$S_N(x) = \sum_{n=1}^N b_n \sin\left(\frac{n\pi(x - a)}{L}\right)$$
+              This mathematically guarantees seamless expansion for any lower limit $a \neq 0$ (such as $[-2, 2]$ or $[-\pi, \pi]$).
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+</div>
+
+<!-- Application JavaScript Modules -->
+<script src="/static/js/graphs.js"></script>
+<script src="/static/js/animation.js"></script>
+<script src="/static/js/experiments.js"></script>
+<script src="/static/js/main.js"></script>
+
+</body>
+</html>
